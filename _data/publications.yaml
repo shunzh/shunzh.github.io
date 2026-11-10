@@ -1,3 +1,10 @@
+- title: "Astranomy: An Empirical Study of GPT-6 Astra as a Native Robot Policy"
+  authors: [Jenai Xuning Yang, Ashna Khetan, Shun Zhang]
+  venue: CoRL 2026 Late-Breaking Results
+  year: 2026
+  category: paper
+  website: https://research.nvidia.com/labs/srl/projects/astranomy/
+
 - title: "Cosmos 3: Omnimodal World Models for Physical AI"
   authors: [NVIDIA]
   venue: arXiv
