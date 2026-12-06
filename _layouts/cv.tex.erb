@@ -17,7 +17,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{2em}
-\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{0.1em}\color{gray}\titlerule]
+\titleformat{\section}{\fontsize{14.3}{17.2}\selectfont\bfseries}{}{0pt}{}[\vspace{0.1em}\color{gray}\titlerule]
 \titlespacing*{\section}{0pt}{1em}{0.5em}
 \setlist[itemize]{leftmargin=1.5em,label=\textbullet,itemsep=0.25em,topsep=0.3em,parsep=0pt}
 \pagestyle{fancy}
@@ -28,7 +28,7 @@
 
 \begin{document}
 \begin{center}
-{\fontsize{24}{28}\selectfont\bfseries <%= h config["name"] %>}\\[5pt]
+{\fontsize{22}{26.4}\selectfont\bfseries <%= h config["name"] %>}\\[5pt]
 \faEnvelope\ \href{mailto:<%= latex_url config["email"] %>}{\underline{<%= h config["email"] %>}}
 \quad
 \faGlobe\ \href{<%= latex_url config["homepage_url"] %>}{\underline{<%= h homepage_label %>}}
@@ -48,7 +48,7 @@
 \textbf{<%= inline_latex item["title"] %>}, \emph{<%= inline_latex item["organization"] %><% if present?(item["location"]) %> (<%= inline_latex item["location"] %>)<% end %>} & <%= date_range_latex(item) %> \\
 \end{tabularx}
 <%= description_latex(item["description"]) %>
-\end{minipage}\par\vspace{0.3em}
+\end{minipage}\par\vspace{0.6em}
 <% end -%>
 <% end -%>
 
