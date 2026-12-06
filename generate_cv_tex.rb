@@ -50,7 +50,7 @@ end
 
 def date_range_latex(item)
   if present?(item["start_date"]) && present?(item["end_date"])
-    "\\mbox{#{date_latex(item["start_date"])}} --\\linebreak[1] \\mbox{#{date_latex(item["end_date"])}}"
+    "\\mbox{#{date_latex(item["start_date"])} -- #{date_latex(item["end_date"])}}"
   else
     "\\mbox{#{date_latex(item["start_date"] || item["end_date"] || "")}}"
   end
@@ -81,10 +81,10 @@ def absolute_url(path_or_url, config)
   "#{config["homepage_url"].sub(%r{/\z}, "")}/#{value.sub(%r{\A/}, "")}"
 end
 
-def paper_link_latex(pub, config)
+def publication_link_latex(pub, config)
   return "" unless present?(pub["paper"])
 
-  "\\hspace{0.5em}\\href{#{latex_url(absolute_url(pub["paper"], config))}}{\\faIcon[regular]{file-pdf}}"
+  "\\href{#{latex_url(absolute_url(pub["paper"], config))}}{\\underline{paper}}"
 end
 
 def description_latex(description)
@@ -94,7 +94,7 @@ def description_latex(description)
 
   return "" if items.empty?
 
-  items.join("\\newline{}")
+  "\\begin{itemize}\n" + items.map { |item| "\\item #{item}" }.join("\n") + "\n\\end{itemize}"
 end
 
 config = load_yaml(File.join(ROOT, "_config.yml"))
